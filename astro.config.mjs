@@ -48,6 +48,8 @@ export default defineConfig({
             { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: 'Guides' } },
 
 			{ tag: 'link', attrs: { rel: 'sitemap', href: '/sitemap-index.xml' } },
+
+			{ tag: 'script', attrs: { src: '/effects.js' } }
         ],
 
         title: "M336's Guides",
