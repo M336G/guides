@@ -9,7 +9,7 @@ hero:
     html: '<img src="/favicon.svg" alt="M336 logo" width="300" height="300" />'
   actions:
     - text: Ознайомтеся з інструкціями для приваток!
-      link: /ua/gdps/custom-rate-button/
+      link: /uk/gdps/custom-rate-button/
       icon: right-arrow
     - text: Переглянути вихідний код
       link: https://github.com/M336G/guides

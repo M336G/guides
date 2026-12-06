@@ -2,12 +2,22 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
-import starlightCatppuccin from '@catppuccin/starlight'
+import starlightCatppuccin from '@catppuccin/starlight';
+import { readdirSync } from 'node:fs';
+
+const uaRedirects = Object.fromEntries(
+    readdirSync('./src/content/docs/uk', { recursive: true })
+        .map(file => String(file).replace(/\\/g, '/'))
+        .filter(file => /\.md?$/.test(file))
+        .map(file => file.replace(/\.md?$/, '').replace(/\/?index$/, ''))
+        .filter(Boolean)
+        .map(slug => [`/ua/${slug}`, `/uk/${slug}/`])
+);
 
 // https://astro.build/config
 export default defineConfig({
     site: 'https://guides.m336.dev',
-	redirects: { '/': '/en/' },
+	redirects: { '/': '/en/', '/ua': '/uk/', ...uaRedirects },
 	trailingSlash: 'always',
 
     integrations: [starlight({
@@ -22,7 +32,7 @@ export default defineConfig({
 			es: { label: 'Español', lang: "es" },
 			fr: { label: 'Français', lang: "fr" },
 			ru: { label: 'Русский', lang: "ru" },
-			ua: { label: 'Українська', lang: "uk" }
+			uk: { label: 'Українська', lang: "uk" }
 		},
 
 		logo: {
@@ -60,7 +70,7 @@ export default defineConfig({
 							es: 'Botón de Rate Personalizado estilo RobTop',
 							fr: 'Bouton de Rate Personnalisé',
 							ru: "Кастомная кнопка рейта как у RobTop'а",
-							ua: 'Власна кнопка оцінювання, як у RobTop’а'
+							uk: 'Власна кнопка оцінювання, як у RobTop’а'
 						},
 						slug: 'gdps/custom-rate-button'
 					},
@@ -70,7 +80,7 @@ export default defineConfig({
 							es: 'Publicar tu GDPS (+ algunos tips)',
 							fr: 'Mettre en ligne votre GDPS',
 							ru: 'Публикация вашего GDPS (+ несколько советов)',
-							ua: 'Публікація вашого GDPS (+ кілька порад)'
+							uk: 'Публікація вашого GDPS (+ кілька порад)'
 						},
 						slug: 'gdps/publishing-gdps-tips'
 					},
@@ -80,7 +90,7 @@ export default defineConfig({
 							es: 'Lista de Todos los Comandos',
 							fr: 'Listes de Toutes les Commandes',
 							ru: 'Список всех команд',
-							ua: 'Перелік усіх команд'
+							uk: 'Перелік усіх команд'
 						},
 						slug: 'gdps/all-commands-list'
 					},
@@ -90,7 +100,7 @@ export default defineConfig({
 							es: "Activar el Indicador de Envío de Level Info",
 							fr: "Activer l'indicateur Sent Level Info",
 							ru: "Включение индикатора отправки в Level Info",
-							ua: "Увімкнення індикатора надсилання в Level Info"
+							uk: "Увімкнення індикатора надсилання в Level Info"
 						},
 						slug: 'gdps/levelinfo-sent-indicator'
 					},
@@ -100,7 +110,7 @@ export default defineConfig({
 							es: "Hacer crecer tu GDPS (+ algunos tips)",
 							fr: "Développer votre GDPS",
 							ru: "Развитие вашего GDPS (+ несколько советов)",
-							ua: "Розвиток вашого GDPS (+ кілька порад)"
+							uk: "Розвиток вашого GDPS (+ кілька порад)"
 						},
 						slug: 'gdps/growing-gdps-tips'
 					},
@@ -110,7 +120,7 @@ export default defineConfig({
 							es: "Agregar Insignias Personalizadas a tu GDPS",
 							fr: "Ajouter des Badges Personnalisés",
 							ru: "Добавление кастомных бейджиков в ваш GDPS",
-							ua: "Додавання власних бейджів до вашого GDPS"
+							uk: "Додавання власних бейджів до вашого GDPS"
 						},
 						slug: 'gdps/adding-custom-badges'
 					},
@@ -120,7 +130,7 @@ export default defineConfig({
 							es: "Tener un Bot de Radio de Discord 24/7",
 							fr: "Avoir un bot Discord Radio 24/7",
 							ru: "Запуск круглосуточного радиобота в Discord",
-							ua: "Запуск цілодобового радіобота в Discord"
+							uk: "Запуск цілодобового радіобота в Discord"
 						},
 						slug: 'gdps/running-radio-bot'
 					},
@@ -130,7 +140,7 @@ export default defineConfig({
 							fr: "Modifier les textures de votre GDPS",
 							es: "Modificar las texturas de tu GDPS",
 							ru: "Редактирование текстур вашего GDPS",
-							ua: "Редагування текстур вашого GDPS"
+							uk: "Редагування текстур вашого GDPS"
 						},
 						slug: 'gdps/editing-gdps-textures'
 					},
@@ -140,7 +150,7 @@ export default defineConfig({
 							fr: "Auto-héberger un convertisseur de SFXs",
 							es: "Hostear tu propio convertidor de SFX",
 							ru: "Самостоятельный хостинг собственного SFX-конвертера",
-							ua: "Самостійний хостинг власного SFX-конвертера"
+							uk: "Самостійний хостинг власного SFX-конвертера"
 						},
 						slug: 'gdps/self-hosting-sfx-converter'
 					}
